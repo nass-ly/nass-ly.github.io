@@ -292,6 +292,7 @@ async function trun(file){
  el("bImg").onclick=function(){open("img")};
  el("bAud").onclick=function(){open("aud")};
  el("bVid").onclick=function(){open("vid")};
+ el("bDoc").onclick=function(){open("doc")};
  d.onclick=function(){open("img")};
  Object.keys(pickers).forEach(function(k){pickers[k].onchange=function(e){trun(e.target.files[0])}});
  ["dragenter","dragover"].forEach(function(v){d.addEventListener(v,function(e){e.preventDefault();d.classList.add("over")})});
