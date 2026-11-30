@@ -179,6 +179,7 @@ a.lnk{color:#99f6e4}
 <button class="tb" id="bVid"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="M16 10l5-3v10l-5-3z"/></svg>From video<small>speech in the video</small></button>
 </div>
 <div style="margin-top:12px"><button class="hlang" id="bDoc" style="cursor:pointer;font:inherit;font-size:13px">A document? PDF, Word or TXT</button></div>
+<div id="docNote" role="status" style="display:none;margin:12px auto 0;max-width:340px;padding:14px 16px;border-radius:16px;background:#ffffff12;border:1px solid #ffffff20;font-size:14px;line-height:1.7"><div>Download the app to use this feature and more.</div><a class="btn" href="https://github.com/fadelkam-app/text-extractor/releases/latest/download/TextExtractor.apk" style="margin-top:10px;display:inline-flex"><span>Download the app</span></a></div>
 <input type="file" id="fImg" accept="image/*" hidden>
 <input type="file" id="fAud" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.opus,.flac" hidden>
 <input type="file" id="fVid" accept="video/*,.mp4,.mov,.webm,.mkv,.3gp" hidden>
@@ -292,7 +293,7 @@ async function trun(file){
  el("bImg").onclick=function(){open("img")};
  el("bAud").onclick=function(){open("aud")};
  el("bVid").onclick=function(){open("vid")};
- el("bDoc").onclick=function(){open("doc")};
+ el("bDoc").onclick=function(){var n=el("docNote");n.style.display=n.style.display==="none"?"block":"none"};
  d.onclick=function(){open("img")};
  Object.keys(pickers).forEach(function(k){pickers[k].onchange=function(e){trun(e.target.files[0])}});
  ["dragenter","dragover"].forEach(function(v){d.addEventListener(v,function(e){e.preventDefault();d.classList.add("over")})});
